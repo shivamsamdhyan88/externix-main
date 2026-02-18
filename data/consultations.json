@@ -1,0 +1,18 @@
+[
+  {
+    "fullName": "Amit Kumar",
+    "email": "amit@startup.in",
+    "phone": "+91 7654321098",
+    "company": "My Startup",
+    "date": "2026-02-20",
+    "timeSlot": "02:00 PM",
+    "mode": "google-meet",
+    "service": "digital-marketing",
+    "message": "Need help with digital presence",
+    "id": "28452e9a-f23d-4737-9db8-c9e09a5f6578",
+    "status": "pending",
+    "notes": "",
+    "createdAt": "2026-02-13T12:31:13.825Z",
+    "updatedAt": "2026-02-13T12:31:13.825Z"
+  }
+]

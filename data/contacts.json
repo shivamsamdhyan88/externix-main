@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Rahul Sharma",
+    "email": "rahul@test.com",
+    "phone": "+91 9876543210",
+    "company": "Test Corp",
+    "message": "Need BPO services",
+    "id": "3ec495c3-54c5-4152-a027-c301f56e3fdb",
+    "status": "new",
+    "notes": "",
+    "createdAt": "2026-02-13T12:30:39.559Z",
+    "updatedAt": "2026-02-13T12:30:39.560Z"
+  }
+]

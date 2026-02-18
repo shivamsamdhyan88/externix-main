@@ -1,0 +1,147 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Admin Users ────────────────────────────────────────────
+
+model Admin {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String   // bcrypt hashed
+  role      String   @default("admin") // super_admin, admin, hr, sales
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("admins")
+}
+
+// ─── Activity Log ───────────────────────────────────────────
+
+model ActivityLog {
+  id         String   @id @default(uuid())
+  adminEmail String
+  action     String   // status_change, delete, create, login, logout
+  entity     String   // application, consultation, contact
+  entityId   String   @default("")
+  details    String   @default("")
+  createdAt  DateTime @default(now())
+
+  @@map("activity_logs")
+}
+
+// ─── Job Applications ───────────────────────────────────────
+
+model Application {
+  id              String   @id @default(uuid())
+  jobSlug         String
+  jobTitle        String
+  fullName        String
+  email           String
+  phone           String
+  experience      String   @default("")
+  currentLocation String   @default("")
+  linkedin        String   @default("")
+  coverLetter     String   @default("")
+  resumeFileName  String   @default("")
+  status          String   @default("new")
+  notes           String   @default("")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("applications")
+}
+
+// ─── Consultation Bookings ──────────────────────────────────
+
+model Consultation {
+  id        String   @id @default(uuid())
+  fullName  String
+  email     String
+  phone     String
+  company   String   @default("")
+  date      String
+  timeSlot  String
+  mode      String
+  service   String   @default("")
+  message   String   @default("")
+  status    String   @default("pending")
+  notes     String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("consultations")
+}
+
+// ─── Contact Messages ───────────────────────────────────────
+
+model Contact {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String   @default("")
+  company   String   @default("")
+  message   String
+  status    String   @default("new")
+  notes     String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("contacts")
+}
+
+// ─── Blog Posts ─────────────────────────────────────────────
+
+model Blog {
+  id            String   @id @default(uuid())
+  title         String
+  slug          String   @unique
+  excerpt       String   @default("")
+  content       String   @default("")
+  featuredImage String   @default("")
+  metaTitle     String   @default("")
+  metaDesc      String   @default("")
+  metaKeywords  String   @default("")
+  author        String   @default("Externix Team")
+  status        String   @default("draft") // draft, published
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("blogs")
+}
+
+// ─── Dynamic Pages ──────────────────────────────────────────
+
+model Page {
+  id           String   @id @default(uuid())
+  title        String
+  slug         String   @unique
+  content      String   @default("")
+  metaTitle    String   @default("")
+  metaDesc     String   @default("")
+  metaKeywords String   @default("")
+  status       String   @default("draft") // draft, published
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("pages")
+}
+
+// ─── Site Content (LANG) ────────────────────────────────────
+
+model SiteContent {
+  id        String   @id @default(uuid())
+  key       String   @unique // e.g. "hero_title", "hero_subtitle", "about_title"
+  section   String   @default("general") // hero, about, features, services, contact, footer
+  label     String   @default("") // human-readable label
+  value     String   @default("")
+  updatedAt DateTime @updatedAt
+
+  @@map("site_content")
+}

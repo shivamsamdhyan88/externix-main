@@ -1,0 +1,19 @@
+[
+  {
+    "jobSlug": "customer-service-executive",
+    "jobTitle": "Customer Service Executive",
+    "fullName": "Priya Singh",
+    "email": "priya@gmail.com",
+    "phone": "+91 8765432109",
+    "experience": "1-2",
+    "currentLocation": "Delhi",
+    "linkedin": "",
+    "coverLetter": "I am excited to apply.",
+    "resumeFileName": "priya_resume.pdf",
+    "id": "b14d573f-8275-40fb-9689-194f8b902f26",
+    "status": "new",
+    "notes": "",
+    "createdAt": "2026-02-13T12:31:01.842Z",
+    "updatedAt": "2026-02-13T12:31:01.842Z"
+  }
+]
